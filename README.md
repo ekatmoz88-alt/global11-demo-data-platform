@@ -55,6 +55,12 @@ The supplied instruction populates both from `MONTH_ID`. This demonstrates two r
 
 A physical table is created using `CREATE TABLE ... AS SELECT`, joining `CUSTOMER_DIM` and `ACCOUNT` by `ACCOUNT_ID`. This is a CTAS table, not a view.
 
+## Testing scope and access limitations
+
+The historical Global11 environment was deployed on an office server. The original project environment is not available for authorized runtime testing in this public portfolio. Therefore, current end-to-end behavior of the historical application, database server, scheduled jobs, and OLAP deployment is not claimed as tested.
+
+The public review is limited to the supplied project materials, extracted metadata, SQL scripts, data dictionary, and Data Modeler artefacts. Static SQL/model review and documentation checks do not prove that the original server is currently running or that the documented objects remain deployed. Any execution against a separately prepared sample schema must be reported as a sample-environment check, not as a test of the original Global11 environment.
+
 ## Evidence and limitations
 
 Global11 was deployed and operated on an office server. The documentation is based on the real project environment, the Oracle Global 11g package, project instructions, SQL scripts, and Data Modeler materials. The historical deployment is a project fact; the current state of that server and database was not rechecked while preparing this public portfolio version.

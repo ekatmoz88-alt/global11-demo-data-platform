@@ -15,8 +15,8 @@
 
 ## Файлы
 
-- `olap_diagram.mmd` — Mermaid-схема OLAP-куба, измерений, иерархий, уровней и мер.
-- `er_diagram.mmd` — Mermaid ER-диаграмма логических сущностей и связей.
+- `olap-diagram.mmd` — Mermaid-схема OLAP-куба, измерений, иерархий, уровней и мер.
+- `er-diagram.mmd` — Mermaid ER-диаграмма логических сущностей и связей.
 - `global11_data_dictionary.xlsx` — словарь данных с отдельными листами по OLAP и реляционной модели.
 - `sql_review_scaffold.sql` — SQL-каркас для ревью, не предназначенный для прямого выполнения.
 

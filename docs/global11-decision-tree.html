@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Интерактивное дерево архитектурных решений Oracle GLOBAL11: Evidence Boundary, OLAP, DMRS и реляционные изменения.">
+<meta name="theme-color" content="#455a64">
+<title>GLOBAL11 · Architecture Decision Tree</title>
+<style>
+:root{color-scheme:light;--blue:#455a64;--blue-dark:#37474f;--blue-soft:#e0f2f1;--ink:#263238;--text:#37474f;--muted:#607d8b;--line:#e0e0e0;--sidebar:240px;--header:48px;--accent:#00838f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;background:#fff;color:var(--text);font:14px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--blue-dark);text-decoration:underline;text-underline-offset:3px}
+.topbar{position:sticky;z-index:20;top:0;height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 28px;color:#fff;background:var(--blue);box-shadow:0 2px 5px #0003}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:600}.brand:hover,.top-links a:hover{color:#fff}.brand-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffff59;border-radius:8px;font-size:11px;font-weight:750}.top-links{display:flex;gap:20px}.top-links a{color:#fff;font-size:12px}
+.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:calc(100vh - var(--header))}
+.sidebar{position:sticky;top:var(--header);align-self:start;height:calc(100vh - var(--header));overflow-y:auto;padding:24px 16px 32px 20px;border-right:1px solid var(--line);background:#f5f7f8}
+.side-label{margin:0 0 12px 10px;color:#98a2b3;font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.side-nav{display:grid;gap:4px}.side-nav a{display:block;padding:7px 10px;color:#475467;font-size:12px;line-height:1.45}.side-nav a:hover{background:#eceff1;color:#263238;text-decoration:none}.side-nav .sub-link{padding-left:22px;color:#667085;font-size:11px}.side-divider{height:1px;margin:20px 4px;background:var(--line)}
+.content{width:100%;max-width:none;min-width:0;padding:32px 40px 64px}.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;background:var(--blue)}
+h1,h2,h3{color:var(--ink);line-height:1.25}h1{max-width:820px;margin:0 0 12px;font-size:clamp(25px,2.4vw,30px);font-weight:400;letter-spacing:-.02em}h1 span{color:var(--blue)}.lead{max-width:900px;margin:0;color:#526174;font-size:14px;line-height:1.65}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}.chip{padding:4px 8px;border:1px solid #cfd8dc;background:#f5f7f8;color:#31547e;font-size:11px;font-weight:650}
+.btn{padding:7px 12px;border:1px solid #cfd8dc;background:#fff;color:var(--ink);font:600 12px inherit;cursor:pointer}.btn:hover{background:#eceff1}.btn-reset{margin-left:auto}
+.tree{display:grid;gap:18px;margin-top:28px}.step{padding:20px;border:1px solid var(--line);background:#fff;transition:border-color .15s,opacity .15s}.step.active{border-color:var(--accent);box-shadow:0 2px 8px #00838f18}.step.past{border-left:3px solid var(--accent)}.step.dim{opacity:.42}
+.step-tag{display:block;margin-bottom:8px;color:var(--accent);font:700 11px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}.step h2{margin:0 0 6px;font-size:17px;font-weight:600}.step-desc{margin:0 0 15px;color:var(--muted);font-size:12.5px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{width:100%;min-width:0;text-align:left;padding:13px 14px;border:1px solid #cfd8dc;background:#f8fafc;color:var(--ink);cursor:pointer;font:inherit;transition:all .15s}.choice:hover{border-color:var(--blue);background:#eceff1}.choice[aria-pressed=true]{border-color:var(--accent);background:var(--blue-soft)}.choice:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #80cbc4;outline-offset:2px}.choice-badge{display:inline-block;padding:2px 6px;margin-bottom:6px;background:var(--blue);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em}.choice[aria-pressed=true] .choice-badge{background:var(--accent)}.choice-label{display:block;font-size:13px;font-weight:650;margin-bottom:2px}.choice-sub{display:block;font-size:11.5px;color:var(--muted)}
+.result{margin-top:24px;padding:22px;border:1px solid var(--line);border-left:4px solid var(--accent);background:#f5f7f8}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.result-status{padding:3px 8px;border:1px solid #cfd8dc;background:#fff;color:var(--ink);font-size:10px;font-weight:700;text-transform:uppercase}.result h2{margin:0 0 8px;font-size:19px;font-weight:600}.result p{margin:0 0 12px;font-size:13px}.result ul{margin:0 0 15px;padding-left:18px;font-size:12.5px}.result li{margin:4px 0}.links{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;font-weight:650}.note{margin-top:20px;padding:14px 16px;border-left:3px solid #7ba6df;background:#f5f7f8;color:#526174;font-size:12px}
+.footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#8a96a8;font-size:11px}.footer-links{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:760px){.layout{display:block}.sidebar{position:static;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.side-label,.side-divider{display:none}.side-nav{display:flex;overflow-x:auto}.side-nav a,.side-nav .sub-link{flex:0 0 auto;padding:7px 9px}.content{padding:26px 18px 48px}.choices{grid-template-columns:1fr}.footer{flex-direction:column}.topbar{padding:0 16px}.top-links{gap:10px}.top-links a{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step,.choice{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">DB</span><span>GLOBAL11 · Data Architecture</span></a>
+<nav class="top-links"><a href="index.html">Документация GLOBAL11</a><a href="claim-domain-draft/index.html">Claim Domain Draft</a><a href="https://github.com/ekatmoz88-alt/global11-demo-data-platform" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-label">Decision routes</p>
+<nav class="side-nav">
+<a href="#tree">Дерево решений</a><a href="#result">Итог маршрута</a><a href="#rules">Архитектурные правила</a>
+</nav>
+<div class="side-divider"></div>
+<p class="side-label">GLOBAL11 documents</p>
+<nav class="side-nav">
+<a class="sub-link" href="GLOBAL11-DEMO-SETUP.html">Подготовка схемы</a>
+<a class="sub-link" href="GLOBAL11-OLAP-DOCUMENTATION.html">OLAP documentation</a>
+<a class="sub-link" href="dmrs-global11-analysis.html">DMRS analysis</a>
+<a class="sub-link" href="dmrs-metadata-catalog.html">DMRS metadata catalog</a>
+<a class="sub-link" href="model/CUBE-1111-FINAL-SPECIFICATION.html">Cube_1111 specification</a>
+<a class="sub-link" href="claim-domain-draft/index.html">Claim Domain Draft</a>
+</nav>
+</aside>
+<main class="content">
+<section>
+<div class="eyebrow">Oracle GLOBAL11 · Interactive Architecture Navigator</div>
+<h1>Дерево архитектурных решений <span>GLOBAL11</span></h1>
+<p class="lead">Пройдите по вопросам, чтобы определить тип доказательств, уровень модели и подходящий документ или SQL-сценарий. Подтверждённые артефакты GLOBAL11/DMRS/OLAP отделены от проектных черновиков Claim Domain.</p>
+<div class="hero-meta"><span class="chip">Oracle 11g / 12c</span><span class="chip">Evidence Boundary</span><span class="chip">DMRS metadata</span><span class="chip">Cube_1111</span><button class="btn btn-reset" id="reset" type="button">Сбросить выбор</button></div>
+</section>
+<div class="tree" id="tree" aria-live="polite"></div>
+<section class="result" id="result" aria-live="polite">
+<div class="result-head"><span class="step-tag">Результат маршрута</span><span class="result-status" id="status">Ожидание выбора</span></div>
+<h2 id="result-title">Начните с границы достоверности</h2>
+<p id="result-body">Выберите один из двух вариантов на первом шаге. Дерево покажет применимые документы, ограничения и следующий безопасный шаг.</p>
+<ul id="result-rules"></ul><div class="links" id="result-links"></div>
+</section>
+<section class="note" id="rules"><strong>Общее правило release gate.</strong> Проектные SQL-фрагменты Claim Domain не являются production-миграциями. До применения требуется отдельная проверка схемы, версии Oracle, прав, повторного запуска, резервной копии и согласования с DBA. Документированные OLAP-метаданные сами по себе не доказывают создание или эксплуатацию Analytic Workspace.</section>
+<footer class="footer"><div><strong>GLOBAL11 · Data Architecture</strong><br>Interactive decision tree · Evidence boundaries</div><div class="footer-links"><a href="index.html">GLOBAL11 documentation</a><a href="claim-domain-draft/index.html">Claim Domain Draft</a><a href="https://github.com/ekatmoz88-alt/global11-demo-data-platform">Repository</a></div></footer>
+</main>
+</div>
+<script>
+"use strict";
+const routes = {
+  start: {
+    tag:"Шаг 1 · Evidence Boundary",
+    title:"К какой линии доказательств относится задача?",
+    desc:"Сначала отделите подтверждённые артефакты GLOBAL11/DMRS от проектных черновиков Claim Domain. Эти линии нельзя объединять в одну доказанную реализацию.",
+    choices:[
+      {id:"verified",badge:"ДА · Подтверждённые артефакты",label:"GLOBAL relational model, DMRS metadata или Cube_1111",sub:"Переход к выбору уровня модели."},
+      {id:"draft",badge:"НЕТ · Проектные черновики",label:"Claim Domain, ARF_CASE_VIEW, OpenAPI / SOAP XSD",sub:"Переход к ветке невалидированных материалов."}
+    ]
+  },
+  verified:{
+    tag:"Шаг 2 · Характер задачи",
+    title:"Что требуется исследовать или изменить?",
+    desc:"OLAP/DMRS — аналитические метаданные и модели. Relational — физическая схема GLOBAL и сценарии её изменения.",
+    choices:[
+      {id:"olap",badge:"ДА · OLAP / DMRS",label:"Куб Cube_1111 или метаданные Data Modeler",sub:"Выбрать куб или read-only извлечение DMRS."},
+      {id:"relational",badge:"НЕТ · Реляционная схема",label:"Изменения GLOBAL и подготовка схемы",sub:"Выбрать сценарий изменения или версию Oracle."}
+    ]
+  },
+  olap:{
+    tag:"Шаг 3 · OLAP / DMRS",
+    title:"Нужны меры и ролевые измерения Cube_1111?",
+    desc:"Выберите описание многомерной модели или извлечение каталога метаданных репозитория.",
+    choices:[
+      {id:"cube",badge:"ДА · Cube_1111",label:"UNITS FACT, time roles и меры",sub:"Order_Month / Shipped_month / Delivery_month; MSR_1, MSR_2, CALC_MSR1."},
+      {id:"dmrs",badge:"НЕТ · DMRS metadata",label:"Каталог объектов Data Modeler",sub:"Read-only извлечение через 01_extract_global11_core.sql."}
+    ]
+  },
+  relational:{
+    tag:"Шаг 3 · Реляционная схема",
+    title:"Какой сценарий изменения рассматривается?",
+    desc:"Выберите конкретную задачу. Каждый маршрут показывает ограничения и связанные артефакты.",
+    choices:[
+      {id:"timekeys",badge:"СЦЕНАРИЙ A",label:"Ролевые ключи времени",sub:"SHIP_MONTH_ID и DELIVERY_MONTH_ID в GLOBAL.UNITS_FACT."},
+      {id:"ctas",badge:"СЦЕНАРИЙ B",label:"Физическая витрина CUST_ACCOUNT",sub:"Создание таблицы через CTAS по ACCOUNT_ID."},
+      {id:"privileges",badge:"СЦЕНАРИЙ C",label:"Подготовка Oracle 12c+",sub:"Дополнительные привилегии для пользователя GLOBAL."}
+    ]
+  },
+  draft:{
+    tag:"Шаг 2 · Claim Domain Draft",
+    title:"Какой тип чернового материала требуется проверить?",
+    desc:"Обе ветки остаются проектными. Ни одна не подтверждает наличие production-объектов или доступного сервиса.",
+    choices:[
+      {id:"draftdb",badge:"ДА · Database design",label:"ARF_CASE_VIEW и SQL design notes",sub:"Концептуальная модель и черновые SQL-фрагменты."},
+      {id:"draftapi",badge:"НЕТ · API contracts",label:"OpenAPI 3.1 и SOAP / XSD",sub:"Черновые структуры контрактов без подтверждённых endpoint/binding."}
+    ]
+  }
+};
+const results = {
+  cube:{
+    status:"Извлечённые OLAP-метаданные",
+    title:"Cube_1111 · многомерная модель",
+    body:"Используйте спецификацию Cube_1111 для анализа UNITS FACT, ролевых измерений времени и мер. В документации описаны Order_Month, Shipped_month, Delivery_month, MSR_1, MSR_2 и CALC_MSR1 с RANKOVER(H).",
+    rules:["Отделяйте описанные метаданные и design patterns от факта развёртывания Analytic Workspace.","Не запускайте global_11g_create_cubes.sql: в инструкции проекта создание Analytic Workspace исключено.","Проверяйте формулы и связи по исходным артефактам, а не только по текстовому описанию."],
+    links:[["Cube_1111 final specification","model/CUBE-1111-FINAL-SPECIFICATION.html"],["OLAP documentation","GLOBAL11-OLAP-DOCUMENTATION.html"]]
+  },
+  dmrs:{
+    status:"Read-only metadata extraction",
+    title:"DMRS · каталог метаданных",
+    body:"Используйте 01_extract_global11_core.sql для извлечения метаданных Oracle SQL Developer Data Modeler. Это исследование репозитория модели, а не создание OLAP workspace.",
+    rules:["Сохраняйте идентификаторы OVID и связи между объектами.","Не выводите наличие физического объекта GLOBAL только из записи DMRS.","Сверяйте атрибуты, ключи и связи с исходными строками и DDL; не заполняйте пробелы догадками."],
+    links:[["DMRS analysis","dmrs-global11-analysis.html"],["DMRS metadata catalogue","dmrs-metadata-catalog.html"],["SQL extraction script","../sql/01_extract_global11_core.sql"]]
+  },
+  timekeys:{
+    status:"Schema change · one-time script",
+    title:"Ролевые ключи времени в GLOBAL.UNITS_FACT",
+    body:"Сценарий добавляет SHIP_MONTH_ID и DELIVERY_MONTH_ID типа VARCHAR2(7) и заполняет оба столбца значениями MONTH_ID.",
+    rules:["Скрипт 02_global11_demo_schema_changes.sql предназначен для однократного применения к исходной структуре; он неидемпотентен.","Исходное заполнение копирует MONTH_ID в обе роли. Оно не восстанавливает независимые даты отгрузки и доставки.","Перед запуском проверьте наличие колонок, резервную копию и целевую схему."],
+    links:[["Setup and schema changes","GLOBAL11-DEMO-SETUP.html"],["Schema change SQL","../sql/02_global11_demo_schema_changes.sql"]]
+  },
+  ctas:{
+    status:"Physical table · CTAS",
+    title:"CUST_ACCOUNT · создание физической таблицы",
+    body:"Сценарий создаёт CUST_ACCOUNT через CREATE TABLE ... AS SELECT, соединяя CUSTOMER_DIM и ACCOUNT по ACCOUNT_ID.",
+    rules:["CTAS создаёт физическую таблицу, а не VIEW.","Индексы, ограничения и триггеры исходных таблиц автоматически не переносятся.","Результат не синхронизируется автоматически с исходными таблицами; проверьте состав колонок и права перед запуском."],
+    links:[["Setup and schema changes","GLOBAL11-DEMO-SETUP.html"],["Schema change SQL","../sql/02_global11_demo_schema_changes.sql"]]
+  },
+  privileges:{
+    status:"Version-specific prerequisite",
+    title:"Oracle 12c+ · дополнительные привилегии",
+    body:"Для целевой среды Oracle 12c+ проверьте и при необходимости примените отдельный скрипт дополнительных привилегий для пользователя GLOBAL.",
+    rules:["Скрипт не является частью миграции данных и не заменяет базовые привилегии установщика.","Не применяйте его автоматически к Oracle 11g.","Права должен подтвердить DBA в целевой среде."],
+    links:[["Setup and schema changes","GLOBAL11-DEMO-SETUP.html"],["Oracle 12c privileges SQL","../sql/01_oracle12c_privileges.sql"]]
+  },
+  draftdb:{
+    status:"Design draft · release gate",
+    title:"Claim Domain · Database architecture draft",
+    body:"Ветка относится к концептуальной модели Claim Domain и проектным SQL-заметкам, включая ARF_CASE_VIEW. Это не подтверждённая production-схема.",
+    rules:["Запрещено запускать SQL-фрагменты как production-миграцию без отдельного review и согласования.","Oracle 11g не поддерживает identity columns: стратегию генерации ключей необходимо проектировать отдельно.","Имена объектов, планы выполнения, индексы и FAST refresh требуют проверки в целевой версии Oracle."],
+    links:[["Claim Domain overview","claim-domain-draft/index.html"],["Database architecture review","claim-domain-draft/database-architecture-review.html"],["Administrator guide","claim-domain-draft/administrator-guide.html"]]
+  },
+  draftapi:{
+    status:"Contract draft · unverified",
+    title:"Claim Domain · OpenAPI / SOAP XSD drafts",
+    body:"Ветка содержит проектные структуры REST/OpenAPI 3.1 и SOAP/XML. Наличие схем не доказывает существование опубликованного API.",
+    rules:["Не выдумывайте REST paths, HTTP methods, authentication schemes или error responses.","XSD описывает структуру XML, но не заменяет полный WSDL: namespace, binding, endpoint и Fault требуют подтверждения.","Перед публикацией контракты должны быть сверены с владельцем сервиса и реальным интерфейсом."],
+    links:[["Claim Domain overview","claim-domain-draft/index.html"],["REST specification","claim-domain-draft/rest-api-specification.html"],["SOAP integration specification","claim-domain-draft/soap-integration-specification.html"],["OpenAPI YAML draft","claim-domain-draft/openapi-draft.yaml"]]
+  }
+};
+const state={path:["start"],answers:{},result:null};
+const tree=document.getElementById("tree");
+const statusEl=document.getElementById("status");
+function render(){
+  tree.replaceChildren();
+  state.path.forEach((stepId,index)=>{
+    const step=routes[stepId]; if(!step)return;
+    const selected=state.answers[stepId];
+    const section=document.createElement("section");
+    section.className="step "+(selected?"past":"active");
+    const tag=document.createElement("span");tag.className="step-tag";tag.textContent=step.tag;
+    const title=document.createElement("h2");title.textContent=step.title;
+    const desc=document.createElement("p");desc.className="step-desc";desc.textContent=step.desc;
+    const choices=document.createElement("div");choices.className="choices";
+    step.choices.forEach(choice=>{
+      const button=document.createElement("button");button.type="button";button.className="choice";
+      button.setAttribute("aria-pressed",String(selected===choice.id));
+      const badge=document.createElement("span");badge.className="choice-badge";badge.textContent=choice.badge;
+      const label=document.createElement("span");label.className="choice-label";label.textContent=choice.label;
+      const sub=document.createElement("span");sub.className="choice-sub";sub.textContent=choice.sub;
+      button.append(badge,label,sub);
+      button.addEventListener("click",()=>choose(stepId,choice.id));
+      choices.append(button);
+    });
+    section.append(tag,title,desc,choices);tree.append(section);
+  });
+  renderResult();
+}
+function choose(stepId,choiceId){
+  const index=state.path.indexOf(stepId);if(index<0)return;
+  state.path=state.path.slice(0,index+1);
+  state.answers={...state.answers};
+  Object.keys(state.answers).forEach(key=>{if(!state.path.includes(key))delete state.answers[key];});
+  state.answers[stepId]=choiceId;
+  const next=({start:{verified:"verified",draft:"draft"},verified:{olap:"olap",relational:"relational"}}[stepId]||{})[choiceId];
+  if(next)state.path.push(next);
+  else state.result=choiceId;
+  if(next)state.result=null;
+  render();
+  document.getElementById(next?"tree":"result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+function renderResult(){
+  const result=state.result?results[state.result]:null;
+  document.getElementById("result-title").textContent=result?.title||"Продолжите выбор";
+  document.getElementById("result-body").textContent=result?.body||"Выберите ответ на текущем шаге. После завершения маршрута здесь появятся связанные документы и ограничения.";
+  statusEl.textContent=result?.status||("Шаг "+state.path.length);
+  const list=document.getElementById("result-rules");list.replaceChildren();
+  (result?.rules||[]).forEach(rule=>{const li=document.createElement("li");li.textContent=rule;list.append(li);});
+  const links=document.getElementById("result-links");links.replaceChildren();
+  (result?.links||[]).forEach(([label,href])=>{const a=document.createElement("a");a.textContent=label+" →";a.href=href;links.append(a);});
+}
+function resetTree(){state.path=["start"];state.answers={};state.result=null;render();document.getElementById("tree").scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("reset").addEventListener("click",resetTree);
+render();
+</script>
+</body>
+</html>

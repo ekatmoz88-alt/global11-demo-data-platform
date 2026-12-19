@@ -31,7 +31,7 @@ nav:
       - DMRS analysis: dmrs-global11-analysis.md
       - Metadata and hierarchy UUID catalogue: dmrs-metadata-catalog.md
   - Дополнительные проектные материалы:
-      - Claim-domain drafts: claim-domain-draft/index.md
+      - Claim-domain drafts: claim-domain-draft/index.html
   - Реляционная модель:
       - Обзор GLOBAL: model/GLOBAL11-RELATIONAL-MODEL.md
       - Географическое измерение GEO_ROLLUP: model/geographical-dimension.md

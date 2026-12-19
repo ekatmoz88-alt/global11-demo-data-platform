@@ -3,7 +3,7 @@
   <nav class="case-study-nav" aria-label="Project navigation">
     <a class="case-study-brand" href="../index.html">GLOBAL11 Documentation</a>
     <a href="../index.html">Data Model &amp; OLAP</a>
-    <a href="database-architecture-review.md">Architecture Review</a>
+    <a href="database-architecture-review.html">Architecture Review</a>
     <a href="openapi-draft.yaml">OpenAPI Draft</a>
   </nav>
 
@@ -48,7 +48,7 @@
     <p class="case-study-kicker">02 · Documentation set</p>
     <h2>Project documents</h2>
     <div class="case-study-doc-list">
-      <a class="case-study-doc" href="database-architecture-review.md"><span class="case-study-doc-type">ARCHITECTURE</span><strong>Database architecture review</strong><small>Claim-domain entities, index strategy, partitioning, materialized-view grain, and open design decisions.</small></a>
+      <a class="case-study-doc" href="database-architecture-review.html"><span class="case-study-doc-type">ARCHITECTURE</span><strong>Database architecture review</strong><small>Claim-domain entities, index strategy, partitioning, materialized-view grain, and open design decisions.</small></a>
       <a class="case-study-doc" href="administrator-guide.md"><span class="case-study-doc-type">OPERATIONS</span><strong>Administrator guide</strong><small>Draft procedures for partition inspection, archival, materialized-view refresh, and statistics.</small></a>
       <a class="case-study-doc" href="rest-api-specification.md"><span class="case-study-doc-type">REST</span><strong>REST API specification</strong><small>Known fields, conceptual mappings, and unresolved contract decisions.</small></a>
       <a class="case-study-doc" href="openapi-draft.yaml"><span class="case-study-doc-type">OPENAPI 3.1</span><strong>OpenAPI draft</strong><small>Reusable request and response schemas. Operation paths and HTTP methods are intentionally not invented.</small></a>

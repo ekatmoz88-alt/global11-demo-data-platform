@@ -31,7 +31,6 @@ nav:
       - DMRS domains and logical types diagram: model/dmrs-domains-logical-types.mmd
       - DMRS analysis: dmrs-global11-analysis.md
       - Metadata and hierarchy UUID catalogue: dmrs-metadata-catalog.md
-  - Дополнительные проектные материалы:
   - Реляционная модель:
       - Обзор GLOBAL: model/GLOBAL11-RELATIONAL-MODEL.md
       - Географическое измерение GEO_ROLLUP: model/geographical-dimension.md

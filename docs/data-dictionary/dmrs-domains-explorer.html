@@ -1,19 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><title>DMRS Explorer</title>
-<style>
-  body { font-family: system-ui, sans-serif; background: #0f172a; color: #f1f5f9; margin: 0; padding: 20px; }
-  h2 { margin: 0 0 6px; font-size: 1.2rem; }
-  .sub { color: #94a3b8; font-size: 0.85rem; margin-bottom: 16px; }
-  .layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .card { background: #1e293b; border: 1.5px solid #334155; border-radius: 8px; padding: 12px; cursor: pointer; }
-  .card.active { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,.25); }
-  .card.dim { opacity: 0.3; }
-  .panel { background: #162032; border: 1px solid #334155; border-radius: 8px; padding: 16px; }
-  .warn { color: #fb7185; font-size: 0.82rem; margin: 8px 0; }
-  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.82rem; }
-  td, th { border-bottom: 1px solid #334155; padding: 6px; text-align: left; }
-</style></head><body>
+<style>body{font-family:system-ui,sans-serif;background:#f8f7f3;color:#1e242b;margin:0;padding:18px}
+h2{margin:0 0 4px;font-size:1.15rem}.sub{color:#5f6873;font-size:.82rem;margin-bottom:14px}
+.lay{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+.card{background:#fff;border:1.5px solid #e2e0d8;border-radius:8px;padding:10px;cursor:pointer}.card.sel{border-color:#2b7de9;box-shadow:0 4px 12px rgba(43,125,233,.12)}.card.dim{opacity:.35}
+.pnl{background:#fff;border:1px solid #e2e0d8;border-radius:8px;padding:14px;position:sticky;top:14px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.78rem}th,td{border-bottom:1px solid #e2e0d8;padding:5px;text-align:left}
+.warn{color:#b45309;background:#fef3c7;padding:6px 8px;border-radius:6px;font-size:.78rem;margin:8px 0}
+@media(max-width:860px){.lay{grid-template-columns:1fr}}</style></head><body>
 <h2>DMRS Metadata Explorer</h2>
 <div class="sub">Интерактивная модель 8 таблиц и 10 связей (Draft)</div>
 <div class="layout"><div class="grid" id="grid"></div><div class="panel" id="info"></div></div>
@@ -40,7 +34,7 @@ function render() {
   const linked = new Set([sel, ...rels.flatMap(x => [x[0], x[1]])]);
   document.getElementById("grid").innerHTML = T.map(t => {
     const cls = "card" + (t.id === sel ? " active" : "") + (!linked.has(t.id) ? " dim" : "");
-    return `<div class="${cls}" onclick="sel='${t.id}';render()"><b>${t.id}</b><div style="font-size:.8rem;color:#94a3b8;margin-top:4px">${t.desc}</div></div>`;
+    return `<div class="${cls}" onclick="sel='${t.id}';render()"><b>${t.id}</b><div style="font-size:.8rem;color:#5f6873;margin-top:4px">${t.desc}</div></div>`;
   }).join("");
   const cur = T.find(x => x.id === sel);
   const rows = cur.cols.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("");

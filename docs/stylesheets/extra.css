@@ -145,9 +145,30 @@ body {
   .md-content__inner { padding: 24px 18px 40px; }
   .md-typeset h1 { font-size: 25px; }
 }
-/* Keep the documentation layout flush with the left edge of the viewport. */
-.md-grid {
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
+/* Use the full viewport width instead of Material's centered 61rem grid. */
+.md-grid,
+.md-main__inner.md-grid,
+.md-header__inner.md-grid,
+.md-footer__inner.md-grid,
+.md-footer-meta__inner.md-grid {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box;
+}
+
+.md-main__inner.md-grid {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Keep the primary navigation flush with the viewport's left edge. */
+@media screen and (min-width: 76.25em) {
+  .md-main__inner {
+    align-items: stretch;
+  }
+  .md-sidebar--primary {
+    margin-left: 0 !important;
+  }
 }

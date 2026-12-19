@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><title>DMRS Explorer</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f172a; color: #f1f5f9; margin: 0; padding: 20px; }
+  h2 { margin: 0 0 6px; font-size: 1.2rem; }
+  .sub { color: #94a3b8; font-size: 0.85rem; margin-bottom: 16px; }
+  .layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card { background: #1e293b; border: 1.5px solid #334155; border-radius: 8px; padding: 12px; cursor: pointer; }
+  .card.active { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,.25); }
+  .card.dim { opacity: 0.3; }
+  .panel { background: #162032; border: 1px solid #334155; border-radius: 8px; padding: 16px; }
+  .warn { color: #fb7185; font-size: 0.82rem; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.82rem; }
+  td, th { border-bottom: 1px solid #334155; padding: 6px; text-align: left; }
+</style></head><body>
+<h2>DMRS Metadata Explorer</h2>
+<div class="sub">Интерактивная модель 8 таблиц и 10 связей (Draft)</div>
+<div class="layout"><div class="grid" id="grid"></div><div class="panel" id="info"></div></div>
+<script>
+const T = [
+  { id: "DMRS_DESIGNS", desc: "Дизайн модели", cols: [["Design_OVID","VARCHAR2(36)","PK"],["Design_ID","VARCHAR2(70)",""],["Design_Name","VARCHAR2(256)",""]] },
+  { id: "DMRS_DOMAINS", desc: "Определения доменов", warn: "OVID (36) vs Domain_OVID (70)", cols: [["Domain_ID","VARCHAR2(70)","PK"],["OVID","VARCHAR2(36)","WARN"],["Logical_Type_OVID","VARCHAR2(36)","FK"],["Design_OVID","VARCHAR2(36)","FK"]] },
+  { id: "DMRS_LOGICAL_TYPES", desc: "Логические типы", cols: [["OVID","VARCHAR2(36)","PK"],["Logical_Type_ID","VARCHAR2(70)",""],["LT_Name","VARCHAR2(256)",""]] },
+  { id: "DMRS_LOGICAL_TO_NATIVE", desc: "Маппинг Logical -> Native", cols: [["Logical_Type_OVID","VARCHAR2(36)","FK"],["Native_Type","VARCHAR2(60)",""],["RDBMS_Type","VARCHAR2(60)",""]] },
+  { id: "DMRS_NATIVE_TO_LOGICAL", desc: "Маппинг Native -> Logical", cols: [["Native_Type","VARCHAR2(60)",""],["Logical_Type_OVID","VARCHAR2(36)","FK"],["RDBMS_Type","VARCHAR2(60)",""]] },
+  { id: "DMRS_DOMAIN_AVT", desc: "Допустимые значения", warn: "Domain_OVID VARCHAR2(70)", cols: [["Domain_OVID","VARCHAR2(70)","FK"],["Value","VARCHAR2(256)",""]] },
+  { id: "DMRS_DOMAIN_VALUE_RANGES", desc: "Диапазоны значений", warn: "Domain_OVID VARCHAR2(70)", cols: [["Domain_OVID","VARCHAR2(70)","FK"],["Begin_Value","VARCHAR2(256)",""],["End_Value","VARCHAR2(256)",""]] },
+  { id: "DMRS_DOMAIN_CHECK_CONSTRAINTS", desc: "Проверки домена", warn: "Domain_OVID VARCHAR2(70)", cols: [["Domain_OVID","VARCHAR2(70)","FK"],["Text","VARCHAR2(4000)",""]] }
+];
+const R = [
+  ["DMRS_DESIGNS","DMRS_DOMAINS","Design_OVID"],["DMRS_DESIGNS","DMRS_LOGICAL_TYPES","Design_OVID"],
+  ["DMRS_LOGICAL_TYPES","DMRS_DOMAINS","Logical_Type_OVID"],["DMRS_LOGICAL_TYPES","DMRS_LOGICAL_TO_NATIVE","Logical_Type_OVID"],
+  ["DMRS_LOGICAL_TYPES","DMRS_NATIVE_TO_LOGICAL","Logical_Type_OVID"],["DMRS_DOMAINS","DMRS_DOMAIN_AVT","Domain_OVID"],
+  ["DMRS_DOMAINS","DMRS_DOMAIN_VALUE_RANGES","Domain_OVID"],["DMRS_DOMAINS","DMRS_DOMAIN_CHECK_CONSTRAINTS","Domain_OVID"]
+];
+let sel = "DMRS_DOMAINS";
+function render() {
+  const rels = R.filter(x => x[0] === sel || x[1] === sel);
+  const linked = new Set([sel, ...rels.flatMap(x => [x[0], x[1]])]);
+  document.getElementById("grid").innerHTML = T.map(t => {
+    const cls = "card" + (t.id === sel ? " active" : "") + (!linked.has(t.id) ? " dim" : "");
+    return `<div class="${cls}" onclick="sel='${t.id}';render()"><b>${t.id}</b><div style="font-size:.8rem;color:#94a3b8;margin-top:4px">${t.desc}</div></div>`;
+  }).join("");
+  const cur = T.find(x => x.id === sel);
+  const rows = cur.cols.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("");
+  const links = rels.map(r => `<div>• ${r[0]} ↔ ${r[1]} (${r[2]})</div>`).join("");
+  document.getElementById("info").innerHTML = `<h3>${cur.id}</h3><div class="sub">${cur.desc}</div>` +
+    (cur.warn ? `<div class="warn">⚠ ${cur.warn}</div>` : "") +
+    `<div style="font-size:.82rem;margin-bottom:8px">${links}</div>` +
+    `<table><tr><th>Поле</th><th>Тип</th><th>Ключ</th></tr>${rows}</table>`;
+}
+render();
+</script></body></html>

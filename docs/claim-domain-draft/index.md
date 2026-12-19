@@ -49,10 +49,10 @@
     <h2>Project documents</h2>
     <div class="case-study-doc-list">
       <a class="case-study-doc" href="database-architecture-review.html"><span class="case-study-doc-type">ARCHITECTURE</span><strong>Database architecture review</strong><small>Claim-domain entities, index strategy, partitioning, materialized-view grain, and open design decisions.</small></a>
-      <a class="case-study-doc" href="administrator-guide.md"><span class="case-study-doc-type">OPERATIONS</span><strong>Administrator guide</strong><small>Draft procedures for partition inspection, archival, materialized-view refresh, and statistics.</small></a>
-      <a class="case-study-doc" href="rest-api-specification.md"><span class="case-study-doc-type">REST</span><strong>REST API specification</strong><small>Known fields, conceptual mappings, and unresolved contract decisions.</small></a>
+      <a class="case-study-doc" href="administrator-guide.html"><span class="case-study-doc-type">OPERATIONS</span><strong>Administrator guide</strong><small>Draft procedures for partition inspection, archival, materialized-view refresh, and statistics.</small></a>
+      <a class="case-study-doc" href="rest-api-specification.html"><span class="case-study-doc-type">REST</span><strong>REST API specification</strong><small>Known fields, conceptual mappings, and unresolved contract decisions.</small></a>
       <a class="case-study-doc" href="openapi-draft.yaml"><span class="case-study-doc-type">OPENAPI 3.1</span><strong>OpenAPI draft</strong><small>Reusable request and response schemas. Operation paths and HTTP methods are intentionally not invented.</small></a>
-      <a class="case-study-doc" href="soap-integration-specification.md"><span class="case-study-doc-type">SOAP / XML</span><strong>SOAP/XML integration specification</strong><small>Request example, field mapping, and WSDL prerequisites.</small></a>
+      <a class="case-study-doc" href="soap-integration-specification.html"><span class="case-study-doc-type">SOAP / XML</span><strong>SOAP/XML integration specification</strong><small>Request example, field mapping, and WSDL prerequisites.</small></a>
       <a class="case-study-doc" href="soap-create-claim-request.xsd"><span class="case-study-doc-type">XSD</span><strong>SOAP CreateClaim request schema</strong><small>Request payload structure only; not a complete WSDL contract.</small></a>
       <a class="case-study-doc" href="sql-design-notes.sql"><span class="case-study-doc-type">SQL</span><strong>SQL design notes</strong><small>Reviewed illustrative SQL fragments; not a migration script.</small></a>
     </div>

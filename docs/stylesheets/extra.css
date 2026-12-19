@@ -109,11 +109,21 @@ body {
 .md-footer { background: #37474f; }
 
 @media screen and (min-width: 76.25em) {
-  .md-sidebar--primary { left: 0; }
+  .md-sidebar--primary {
+    left: 0;
+    top: 48px;
+    height: calc(100vh - 48px);
+  }
   .md-sidebar--primary .md-sidebar__scrollwrap {
     position: sticky;
     top: 48px;
     height: calc(100vh - 48px);
+    min-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+  .md-sidebar--primary .md-sidebar__inner {
+    min-height: 100%;
+    box-sizing: border-box;
   }
   .md-content { margin-left: 0; }
 }

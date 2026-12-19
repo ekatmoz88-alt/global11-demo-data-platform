@@ -1,54 +1,111 @@
-# GLOBAL11 — Oracle Data Architecture & OLAP
+<div class="case-study-page">
 
-**Status:** mixed evidence set. The relational claim-domain and API materials are design drafts; the `Cube_1111` section records extracted OLAP metadata and preserves unresolved observations.
+  <nav class="case-study-nav" aria-label="Project navigation">
+    <a class="case-study-brand" href="../index.html">GLOBAL11 Documentation</a>
+    <a href="../index.html">Data Model &amp; OLAP</a>
+    <a href="database-architecture-review.md">Architecture Review</a>
+    <a href="openapi-draft.yaml">OpenAPI Draft</a>
+  </nav>
 
-This documentation keeps two related but distinct evidence tracks visible:
+  <header class="case-study-hero">
+    <p class="case-study-eyebrow">Oracle Architecture · Design Case Study</p>
+    <h1>Claim Domain Architecture &amp; API Design</h1>
+    <p class="case-study-lead">A structured review of a conceptual Oracle claim-domain model, its data-management design, and draft REST/SOAP integration contracts — presented alongside a separate set of extracted Oracle OLAP metadata.</p>
+    <div class="case-study-tags">
+      <span>Oracle Database</span><span>Data Architecture</span><span>OpenAPI 3.1</span><span>SOAP / XML</span><span>OLAP Metadata</span>
+    </div>
+  </header>
 
-1. **Relational claim-domain design:** conceptual Oracle entities, candidate indexes, partitioning, materialized-view design, and incomplete REST/SOAP contract drafts. These are not verified against a live database or deployed services.
-2. **Oracle OLAP metadata — `Cube_1111`:** metadata extracted from the analytic workspace. This evidence must not be treated as proof that the separate claim-domain design was implemented in the same database or cube.
+  <section class="case-study-panel case-study-status">
+    <div>
+      <p class="case-study-kicker">Evidence status</p>
+      <h2>Design draft · Technical validation pending</h2>
+      <p>The relational claim-domain and API materials are design drafts. The <code>Cube_1111</code> section records extracted OLAP metadata. Neither evidence track proves that the claim-domain design was deployed or implemented in the same database or cube.</p>
+    </div>
+    <span class="case-study-status-label">Not production-verified</span>
+  </section>
 
-## Documents
+  <section class="case-study-panel">
+    <p class="case-study-kicker">01 · Project overview</p>
+    <h2>Two separate evidence tracks</h2>
+    <div class="case-study-grid">
+      <article class="case-study-track">
+        <span class="case-study-track-number">A</span>
+        <h3>Relational claim-domain design</h3>
+        <p>Conceptual Oracle entities, candidate indexes, partitioning, materialized-view design, and incomplete REST/SOAP contract drafts.</p>
+        <p class="case-study-muted">Not verified against a live database or deployed services.</p>
+      </article>
+      <article class="case-study-track">
+        <span class="case-study-track-number">B</span>
+        <h3>Oracle OLAP metadata — <code>Cube_1111</code></h3>
+        <p>Metadata observations extracted from the analytic workspace, including fact entities, time roles, measures, and aggregation settings.</p>
+        <p class="case-study-muted">Does not establish implementation of the separate claim-domain design.</p>
+      </article>
+    </div>
+  </section>
 
-- [Database architecture review](database-architecture-review.md) — claim-domain entity model, index strategy, partitioning, materialized-view grain and outstanding decisions.
-- [Administrator guide](administrator-guide.md) — draft operational procedures for partition inspection, archival, materialized-view refresh and statistics.
-- [REST API specification](rest-api-specification.md) — known fields, conceptual mappings and missing contract decisions.
-- [OpenAPI 3.1 draft](openapi-draft.yaml) — reusable request/response schemas only. Operation paths and HTTP methods are intentionally not invented because the supplied excerpt did not include them.
-- [SOAP/XML integration specification](soap-integration-specification.md) — request example, field mapping and WSDL prerequisites.
-- [SOAP CreateClaim request XSD](soap-create-claim-request.xsd) — request payload structure only; this is not a complete WSDL contract.
-- [SQL design notes](sql-design-notes.sql) — reviewed illustrative SQL fragments. Not a migration script.
+  <section class="case-study-panel">
+    <p class="case-study-kicker">02 · Documentation set</p>
+    <h2>Project documents</h2>
+    <div class="case-study-doc-list">
+      <a class="case-study-doc" href="database-architecture-review.md"><span class="case-study-doc-type">ARCHITECTURE</span><strong>Database architecture review</strong><small>Claim-domain entities, index strategy, partitioning, materialized-view grain, and open design decisions.</small></a>
+      <a class="case-study-doc" href="administrator-guide.md"><span class="case-study-doc-type">OPERATIONS</span><strong>Administrator guide</strong><small>Draft procedures for partition inspection, archival, materialized-view refresh, and statistics.</small></a>
+      <a class="case-study-doc" href="rest-api-specification.md"><span class="case-study-doc-type">REST</span><strong>REST API specification</strong><small>Known fields, conceptual mappings, and unresolved contract decisions.</small></a>
+      <a class="case-study-doc" href="openapi-draft.yaml"><span class="case-study-doc-type">OPENAPI 3.1</span><strong>OpenAPI draft</strong><small>Reusable request and response schemas. Operation paths and HTTP methods are intentionally not invented.</small></a>
+      <a class="case-study-doc" href="soap-integration-specification.md"><span class="case-study-doc-type">SOAP / XML</span><strong>SOAP/XML integration specification</strong><small>Request example, field mapping, and WSDL prerequisites.</small></a>
+      <a class="case-study-doc" href="soap-create-claim-request.xsd"><span class="case-study-doc-type">XSD</span><strong>SOAP CreateClaim request schema</strong><small>Request payload structure only; not a complete WSDL contract.</small></a>
+      <a class="case-study-doc" href="sql-design-notes.sql"><span class="case-study-doc-type">SQL</span><strong>SQL design notes</strong><small>Reviewed illustrative SQL fragments; not a migration script.</small></a>
+    </div>
+  </section>
 
-## Cube_1111 — extracted OLAP metadata
+  <section class="case-study-panel">
+    <p class="case-study-kicker">03 · Extracted metadata</p>
+    <h2><code>Cube_1111</code> — OLAP observations</h2>
+    <p>The available metadata records the following properties. These are observations from the inspected metadata, not proof of query performance or successful production execution.</p>
+    <div class="case-study-table-wrap">
+      <table class="case-study-table">
+        <thead><tr><th>Property</th><th>Recorded observation</th><th>Evidence boundary</th></tr></thead>
+        <tbody>
+          <tr><td>Model type</td><td>Dimensional / Multidimensional</td><td>Extracted model metadata</td></tr>
+          <tr><td>Primary fact entity</td><td><code>UNITS FACT</code></td><td>Identified in extracted metadata</td></tr>
+          <tr><td>Additional fact entity</td><td><code>PRICE FACT</code></td><td>Appears in raw logs; active model membership is not confirmed</td></tr>
+          <tr><td>Time roles</td><td><code>Order_Month</code>, <code>Shipped_month</code>, <code>Delivery_month</code></td><td>Three role-playing uses of the Time dimension</td></tr>
+          <tr><td>Measures</td><td><code>MSR_1</code>, <code>MSR_2</code>, <code>CALC_MSR1</code></td><td>Extracted measure metadata; <code>CALC_MSR1</code> uses <code>RANKOVER(H)</code></td></tr>
+          <tr><td>Default aggregation</td><td><code>SUM</code></td><td>Recorded default</td></tr>
+          <tr><td>Aggregation target</td><td><code>AGGREGATE CUBE_1111</code></td><td>Recorded aggregation metadata</td></tr>
+          <tr><td>Sparsity</td><td>Not marked as sparse</td><td>Limited to the inspected metadata</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-The available metadata records identify the following properties:
+  <section class="case-study-panel">
+    <p class="case-study-kicker">04 · Relational design scope</p>
+    <h2>Claim-domain model</h2>
+    <p>The supplied materials describe a conceptual Oracle schema containing claim, person, branch, employee, document, insurance, and reference-data entities. The proposed analytical view joins claims, persons, branches, and claim details.</p>
+    <div class="case-study-note">
+      <strong>Not confirmed against a live Oracle instance</strong>
+      <ul>
+        <li>Oracle version, edition, installed options, and licensing.</li>
+        <li>Actual table and column names, keys, constraints, and data types.</li>
+        <li>Production query workload and execution plans.</li>
+        <li>Successful creation and FAST refresh of <code>ARF_CASE_VIEW</code>.</li>
+        <li>Actual REST routes, HTTP methods, authentication, and error payloads.</li>
+        <li>SOAP namespace, binding, service address, response, and fault definitions.</li>
+      </ul>
+    </div>
+  </section>
 
-| Property | Recorded observation | Evidence boundary |
-|---|---|---|
-| Model type | Dimensional / Multidimensional | Extracted model metadata |
-| Primary fact entity | `UNITS FACT` | Identified in the extracted metadata |
-| Additional fact entity | `PRICE FACT` | Appears in raw logs; active model membership is not confirmed |
-| Time roles | `Order_Month`, `Shipped_month`, `Delivery_month` | Three role-playing uses of the Time dimension |
-| Measures | `MSR_1`, `MSR_2`, `CALC_MSR1` | Extracted measure metadata; `CALC_MSR1` uses `RANKOVER(H)` |
-| Default aggregation | `SUM` | Recorded default |
-| Aggregation target | `AGGREGATE CUBE_1111` | Recorded aggregation metadata |
-| Sparsity | Not marked as sparse in the inspected metadata | Limited to the inspected metadata |
+  <section class="case-study-panel case-study-release">
+    <p class="case-study-kicker">05 · Release gate</p>
+    <h2>Before implementation</h2>
+    <p><strong>Do not run the SQL fragments as a production migration.</strong> Confirm the target Oracle version and compare the design with the database data dictionary before implementation.</p>
+    <p>Oracle 11g does not support identity columns. If Oracle 11g is the target, use sequences and triggers or application-generated keys.</p>
+  </section>
 
-These observations describe the extracted metadata, not query performance, successful aggregation execution, refresh behavior, or production deployment.
+  <footer class="case-study-footer">
+    <span>GLOBAL11 · Oracle Data Architecture &amp; OLAP</span>
+    <a href="../index.html">← Back to GLOBAL11 documentation</a>
+  </footer>
 
-## Relational claim-domain scope and evidence
-
-The supplied materials describe a conceptual Oracle schema containing claim, person, branch, employee, document, insurance and reference-data entities. The proposed analytical view joins claims, persons, branches and claim details.
-
-The following have **not** been confirmed against a live Oracle instance:
-
-- Oracle version, edition, installed options and licensing;
-- actual table/column names, keys, constraints and data types;
-- production query workload and execution plans;
-- successful creation and FAST refresh of `ARF_CASE_VIEW`;
-- actual REST routes, HTTP methods, authentication and error payloads;
-- SOAP namespace, binding, service address, response and fault definitions.
-
-## Release gate
-
-Do not run the SQL fragments as a production migration. Before implementation, confirm the target Oracle version and compare the design with the data dictionary. Oracle 11g does not support identity columns; use sequences and triggers or application-generated keys if 11g is the target.
-
-The dashboard links to this documentation as a portfolio design and metadata-analysis case study, not as proof of a deployed production system.
+</div>

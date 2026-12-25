@@ -1,11 +1,11 @@
-# GLOBAL11 — Oracle Data Architecture & OLAP
+# LEGACY_ANALYTICS — Oracle Data Architecture & OLAP
 
-**Status:** mixed evidence set. The relational claim-domain and API materials are design drafts; the `Cube_1111` section records extracted OLAP metadata and preserves unresolved observations.
+**Status:** mixed evidence set. The relational claim-domain and API materials are design drafts; the `AnalyticsCube_A` section records extracted OLAP metadata and preserves unresolved observations.
 
 This documentation keeps two related but distinct evidence tracks visible:
 
 1. **Relational claim-domain design:** conceptual Oracle entities, candidate indexes, partitioning, materialized-view design, and incomplete REST/SOAP contract drafts. These are not verified against a live database or deployed services.
-2. **Oracle OLAP metadata — `Cube_1111`:** metadata extracted from the analytic workspace. This evidence must not be treated as proof that the separate claim-domain design was implemented in the same database or cube.
+2. **Oracle OLAP metadata — `AnalyticsCube_A`:** metadata extracted from the analytic workspace. This evidence must not be treated as proof that the separate claim-domain design was implemented in the same database or cube.
 
 ## Documents
 
@@ -17,7 +17,7 @@ This documentation keeps two related but distinct evidence tracks visible:
 - [SOAP CreateClaim request XSD](soap-create-claim-request.xsd) — request payload structure only; this is not a complete WSDL contract.
 - [SQL design notes](sql-design-notes.sql) — reviewed illustrative SQL fragments. Not a migration script.
 
-## Cube_1111 — extracted OLAP metadata
+## AnalyticsCube_A — extracted OLAP metadata
 
 The available metadata records identify the following properties:
 
@@ -29,7 +29,7 @@ The available metadata records identify the following properties:
 | Time roles | `Order_Month`, `Shipped_month`, `Delivery_month` | Three role-playing uses of the Time dimension |
 | Measures | `MSR_1`, `MSR_2`, `CALC_MSR1` | Extracted measure metadata; `CALC_MSR1` uses `RANKOVER(H)` |
 | Default aggregation | `SUM` | Recorded default |
-| Aggregation target | `AGGREGATE CUBE_1111` | Recorded aggregation metadata |
+| Aggregation target | `AGGREGATE AnalyticsCube_A` | Recorded aggregation metadata |
 | Sparsity | Not marked as sparse in the inspected metadata | Limited to the inspected metadata |
 
 These observations describe the extracted metadata, not query performance, successful aggregation execution, refresh behavior, or production deployment.

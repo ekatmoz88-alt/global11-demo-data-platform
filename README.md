@@ -1,10 +1,10 @@
-# Oracle Global11 — Data Model & OLAP Architecture
+# Oracle LEGACY_ANALYTICS — Data Model & OLAP Architecture
 
 [English](README.md) | [Русский](README.ru.md)
 
-**Published documentation:** [Global11 documentation](https://ekatmoz88-alt.github.io/global11-demo-data-platform/)
+**Published documentation:** [LEGACY_ANALYTICS documentation](https://ekatmoz88-alt.github.io/LEGACY_ANALYTICS-demo-data-platform/)
 
-Technical documentation for the real **Global11** data platform, deployed and operated on an office server using Oracle Global 11g. The repository documents the relational model, project-specific schema changes, data dictionary, SQL materials, and the Oracle SQL Developer Data Modeler dimensional-design workflow.
+Technical documentation for the real **LEGACY_ANALYTICS** data platform, deployed and operated on an office server using Oracle Global 11g. The repository documents the relational model, project-specific schema changes, data dictionary, SQL materials, and the Oracle SQL Developer Data Modeler dimensional-design workflow.
 
 This repository is dedicated to the Oracle relational model, the schema changes documented for the project, the data dictionary, and OLAP design artefacts. It does not document the separate Deshifrator WPF application suite.
 
@@ -15,29 +15,29 @@ This repository is dedicated to the Oracle relational model, the schema changes 
 - Role-playing time-key demonstration in `GLOBAL.UNITS_FACT`.
 - CTAS creation of `CUST_ACCOUNT`.
 - Conceptual OLAP model inventory and diagrams.
-- Supplementary claim-domain design drafts, kept separate from the extracted `Cube_1111` metadata and deployed relational model.
+- Supplementary claim-domain design drafts, kept separate from the extracted `AnalyticsCube_A` metadata and deployed relational model.
 
 ## Repository structure
 
-- `docs/GLOBAL11-OLAP-DOCUMENTATION.md` — OLAP documentation and conceptual patterns.
-- `docs/GLOBAL11-DEMO-SETUP.md` — setup sequence and documented schema changes.
-- `docs/GLOBAL11-DATA-MODELER-DESIGN.md` — project history, dimensional-model construction workflow, role-playing dimensions, hierarchies, measures, and Oracle AW export behavior.
-- `docs/dmrs-global11-analysis.md` — DMRS `global11_demo` design metadata, evidence boundaries and recommended extraction sequence.
-- `docs/dmrs-metadata-catalog.md` — catalogue of DMRS repository metadata tables and their documented fields.
-- `sql/01_extract_global11_core.sql` — read-only extraction queries for the selected DMRS design.
-- `docs/model/GLOBAL11-RELATIONAL-MODEL.md` — relational tables, relationships, and interpretation boundaries.
-- `docs/sources/ORACLE-GLOBAL11-SOURCES.md` — Oracle package inventory and source references.
-- `docs/claim-domain-draft/` — separate, explicitly unverified claim-domain design materials: [HTML overview](docs/claim-domain-draft/index.html), database architecture review, draft administrator guide, REST/OpenAPI and SOAP/XSD contract fragments, and SQL notes. These drafts are not treated as proof of deployed endpoints or as part of the `Cube_1111` metadata.
+- `docs/LEGACY_ANALYTICS-OLAP-DOCUMENTATION.md` — OLAP documentation and conceptual patterns.
+- `docs/LEGACY_ANALYTICS-DEMO-SETUP.md` — setup sequence and documented schema changes.
+- `docs/LEGACY_ANALYTICS-DATA-MODELER-DESIGN.md` — project history, dimensional-model construction workflow, role-playing dimensions, hierarchies, measures, and Oracle AW export behavior.
+- `docs/Model Repository-LEGACY_ANALYTICS-analysis.md` — Model Repository `AnalyticsDemo` design metadata, evidence boundaries and recommended extraction sequence.
+- `docs/Model Repository-metadata-catalog.md` — catalogue of Model Repository repository metadata tables and their documented fields.
+- `sql/01_extract_LEGACY_ANALYTICS_core.sql` — read-only extraction queries for the selected Model Repository design.
+- `docs/model/LEGACY_ANALYTICS-RELATIONAL-MODEL.md` — relational tables, relationships, and interpretation boundaries.
+- `docs/sources/ORACLE-LEGACY_ANALYTICS-SOURCES.md` — Oracle package inventory and source references.
+- `docs/claim-domain-draft/` — separate, explicitly unverified claim-domain design materials: [HTML overview](docs/claim-domain-draft/index.html), database architecture review, draft administrator guide, REST/OpenAPI and SOAP/XSD contract fragments, and SQL notes. These drafts are not treated as proof of deployed endpoints or as part of the `AnalyticsCube_A` metadata.
 - `data-dictionary/` — extracted data dictionary.
 - `sql/` — reviewed SQL scripts and execution notes.
 - `sources/oracle/` — supplied Oracle Data Modeler archive.
 
 ## Quick start
 
-1. Prepare the Oracle Global 11g sample schema using the official README and distribution referenced in [sources](docs/sources/ORACLE-GLOBAL11-SOURCES.md).
+1. Prepare the Oracle Global 11g sample schema using the official README and distribution referenced in [sources](docs/sources/ORACLE-LEGACY_ANALYTICS-SOURCES.md).
 2. Install the `GLOBAL` schema using its documented installation procedure.
 3. For Oracle 12c, apply the additional privileges in [01_oracle12c_privileges.sql](sql/01_oracle12c_privileges.sql).
-4. Apply [02_global11_demo_schema_changes.sql](sql/02_global11_demo_schema_changes.sql) once.
+4. Apply [02_AnalyticsDemo_schema_changes.sql](sql/02_AnalyticsDemo_schema_changes.sql) once.
 5. Do not run `global_11g_create_cubes.sql` for this scenario: the project instructions explicitly exclude Analytic Workspace creation.
 
 ## Documented schema changes
@@ -57,15 +57,15 @@ A physical table is created using `CREATE TABLE ... AS SELECT`, joining `CUSTOME
 
 ## Testing scope and access limitations
 
-The historical Global11 environment was deployed on an office server. The original project environment is not available for authorized runtime testing in this public portfolio. Therefore, current end-to-end behavior of the historical application, database server, scheduled jobs, and OLAP deployment is not claimed as tested.
+The historical LEGACY_ANALYTICS environment was deployed on an office server. The original project environment is not available for authorized runtime testing in this public portfolio. Therefore, current end-to-end behavior of the historical application, database server, scheduled jobs, and OLAP deployment is not claimed as tested.
 
-The public review is limited to the supplied project materials, extracted metadata, SQL scripts, data dictionary, and Data Modeler artefacts. Static SQL/model review and documentation checks do not prove that the original server is currently running or that the documented objects remain deployed. Any execution against a separately prepared sample schema must be reported as a sample-environment check, not as a test of the original Global11 environment.
+The public review is limited to the supplied project materials, extracted metadata, SQL scripts, data dictionary, and Data Modeler artefacts. Static SQL/model review and documentation checks do not prove that the original server is currently running or that the documented objects remain deployed. Any execution against a separately prepared sample schema must be reported as a sample-environment check, not as a test of the original LEGACY_ANALYTICS environment.
 
 ## Evidence and limitations
 
-Global11 was deployed and operated on an office server. The documentation is based on the real project environment, the Oracle Global 11g package, project instructions, SQL scripts, and Data Modeler materials. The historical deployment is a project fact; the current state of that server and database was not rechecked while preparing this public portfolio version.
+LEGACY_ANALYTICS was deployed and operated on an office server. The documentation is based on the real project environment, the Oracle Global 11g package, project instructions, SQL scripts, and Data Modeler materials. The historical deployment is a project fact; the current state of that server and database was not rechecked while preparing this public portfolio version.
 
-The documentation distinguishes the deployed relational platform from dimensional-design artefacts and from any Oracle Analytic Workspace export/deployment. The initial schema setup explicitly excludes AW creation; Data Modeler export is a separate operation. See the [Data Modeler design history](docs/GLOBAL11-DATA-MODELER-DESIGN.md). Before reapplying a schema-change script in any environment, verify the database version, object availability, privileges, and whether the change has already been applied.
+The documentation distinguishes the deployed relational platform from dimensional-design artefacts and from any Oracle Analytic Workspace export/deployment. The initial schema setup explicitly excludes AW creation; Data Modeler export is a separate operation. See the [Data Modeler design history](docs/LEGACY_ANALYTICS-DATA-MODELER-DESIGN.md). Before reapplying a schema-change script in any environment, verify the database version, object availability, privileges, and whether the change has already been applied.
 
 - The schema-change scripts are intended for one-time application and are not idempotent.
 - Both role-playing columns initially receive the same `MONTH_ID`.
@@ -75,16 +75,16 @@ The documentation distinguishes the deployed relational platform from dimensiona
 
 ## Project boundary
 
-Deshifrator, ModuleMobile, ModuleStationary, PassportPaint, SQLite, and their C# source excerpts are documented in the [unified PPO Territory project documentation](https://github.com/ekatmoz88-alt/territory-descriptor-unified/tree/main/materials/deshifrator). They are not components of the Oracle GLOBAL11 project.
+Deshifrator, MobileClient, StationaryClient, PassportPaint, SQLite, and their C# source excerpts are documented in the [unified PPO Territory project documentation](https://github.com/ekatmoz88-alt/territory-descriptor-unified/tree/main/materials/deshifrator). They are not components of the Oracle LEGACY_ANALYTICS project.
 
 ## Tags
 
-`oracle` · `global11` · `data-modeling` · `sql` · `data-dictionary` · `database-documentation`
+`oracle` · `LEGACY_ANALYTICS` · `data-modeling` · `sql` · `data-dictionary` · `database-documentation`
 
 
 ## Original source documents
 
-- [Global11_demo.pdf — source document](https://github.com/ekatmoz88-alt/technical-docs-library/blob/main/02_ORACLE/Global11_demo.pdf)
-- [Global11demo schemes.pdf — source diagrams](https://github.com/ekatmoz88-alt/technical-docs-library/blob/main/02_ORACLE/Global11demo%20schemes.pdf)
-- [Detailed DMRS hierarchy diagram](docs/model/olap-diagram-dmrs-source.mmd)
-- [DMRS hierarchy UUID catalogue](docs/dmrs-metadata-catalog.md)
+- [AnalyticsDemo.pdf — source document](https://github.com/ekatmoz88-alt/technical-docs-library/blob/main/02_ORACLE/AnalyticsDemo.pdf)
+- [LEGACY_ANALYTICSdemo schemes.pdf — source diagrams](https://github.com/ekatmoz88-alt/technical-docs-library/blob/main/02_ORACLE/LEGACY_ANALYTICSdemo%20schemes.pdf)
+- [Detailed Model Repository hierarchy diagram](docs/model/olap-diagram-Model Repository-source.mmd)
+- [Model Repository hierarchy UUID catalogue](docs/Model Repository-metadata-catalog.md)

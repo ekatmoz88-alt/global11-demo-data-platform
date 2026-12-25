@@ -1,24 +1,24 @@
-# GLOBAL11 Multidimensional OLAP Metadata Documentation
+# LEGACY_ANALYTICS Multidimensional OLAP Metadata Documentation
 
-This document describes the architecture, relational source structures, and OLAP design work for the real **Global11** data platform, historically deployed and operated on an office server with Oracle Global 11g. The relational platform is real; the multidimensional artefacts below are documented design patterns and are kept distinct from deployed OLAP objects.
+This document describes the architecture, relational source structures, and OLAP design work for the real **LEGACY_ANALYTICS** data platform, historically deployed and operated on an office server with Oracle Global 11g. The relational platform is real; the multidimensional artefacts below are documented design patterns and are kept distinct from deployed OLAP objects.
 
 ---
 
 ## 1. Project Description & Architecture Overview
 
-The Global11 project covers data-engineering workflows for transforming transactional data into analytical structures. The architecture bridges the gap between highly normalized relational storage and high-performance Online Analytical Processing (OLAP) systems.
+The LEGACY_ANALYTICS project covers data-engineering workflows for transforming transactional data into analytical structures. The architecture bridges the gap between highly normalized relational storage and high-performance Online Analytical Processing (OLAP) systems.
 
 ### Core Architectural Layers
 
 1. **Relational Source Layer (`GLOBAL` Schema):** Standard relational tables containing transactional facts (`UNITS_FACT`) and historical operational records (`ACCOUNT`, `CUSTOMER_DIM`).
 2. **Dimensional Modeling Layer:** **Design of analytical dimensions** featuring strict levels, parent-child hierarchies, and role-playing time constraints to capture complex business logic.
-3. **Multidimensional Aggregation Layer:** Logical cube (`CUBE_1111`) for target aggregation patterns and analytical calculations.
+3. **Multidimensional Aggregation Layer:** Logical cube (`AnalyticsCube_A`) for target aggregation patterns and analytical calculations.
 
 ---
 
 ## 2. Relational Schema Changes Documented for the Project
 
-The DDL statements describe schema changes associated with the Global11 project. The platform itself was deployed and operated on an office server. The current state of the historical database was not queried again during preparation of this portfolio documentation.
+The DDL statements describe schema changes associated with the LEGACY_ANALYTICS project. The platform itself was deployed and operated on an office server. The current state of the historical database was not queried again during preparation of this portfolio documentation.
 
 ```sql
 -- 1. Intended modifications to the transactional fact table to support role-playing dimensions
@@ -157,7 +157,7 @@ The following XML document provides an author-defined abstract schema layout map
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Conceptual schema layout for architectural visualization only -->
-<ConceptualOLAPModel CubeName="CUBE_1111" TargetWorkspace="GLOBAL_AW">
+<ConceptualOLAPModel CubeName="AnalyticsCube_A" TargetWorkspace="GLOBAL_AW">
   <Dimensions>
     <Dimension Source="TIME" Type="TimeDimension" />
     <Dimension Source="CUSTOMERS" Type="StandardDimension" />
@@ -187,7 +187,7 @@ The automated consolidation and solving of data partitions within the analytical
 ```sql
 DECLARE
     -- Placeholder mapping the configuration parameters for the analytical solver
-    v_conditional_command VARCHAR2(1000) := 'BUILD GLOBAL.CUBE_1111 USING METHOD COMPLETE';
+    v_conditional_command VARCHAR2(1000) := 'BUILD GLOBAL.AnalyticsCube_A USING METHOD COMPLETE';
 BEGIN
     -- Architectural Placeholder:
     -- This block presents the intended execution pattern for administrative calls.
@@ -212,7 +212,7 @@ SELECT
     f.msr_1 AS "Sales Volume (MSR_1)",
     f.calc_msr1 AS "Intra-Region Rank (CALC_MSR1)"
 FROM
-    GLOBAL.CUBE_1111_CONCEPTUAL_VIEW f
+    GLOBAL.AnalyticsCube_A_CONCEPTUAL_VIEW f
 INNER JOIN
     GLOBAL.CUSTOMERS_CONCEPTUAL_VIEW c ON f.customers = c.dim_key
 WHERE
@@ -236,31 +236,31 @@ The following official Oracle documentation pages provide version-specific refer
 
 ---
 
-## Final Cube_1111 Specification
+## Final AnalyticsCube_A Specification
 
-The consolidated final design summary, submitted DDL, SQL validation query, requirement checklist, and high-level Mermaid diagram are maintained in [the final Cube_1111 specification](model/CUBE-1111-FINAL-SPECIFICATION.md) and [the OLAP diagram source](model/olap-diagram.mmd).
+The consolidated final design summary, submitted DDL, SQL validation query, requirement checklist, and high-level Mermaid diagram are maintained in [the final AnalyticsCube_A specification](model/CUBE-1111-FINAL-SPECIFICATION.md) and [the OLAP diagram source](model/olap-diagram.mmd).
 
 **Documentation Status:** Documentation Complete.  
 **Technical Validation:** Pending — execution of the submitted scripts and inspection of the objects in Oracle AW 11gR2 / JDBC `Global_11r21` remain outstanding.
 
 ## Validation Status
 
-The document describes the real Global11 relational platform and separates it from the proposed OLAP layer. The XML, PL/SQL, cube, and analytical-query fragments in the OLAP sections are design artefacts; they do not assert that an Analytic Workspace or cube was created. The relational system's historical deployment on an office server is distinct from the implementation status of these OLAP artefacts. Relationship cardinalities, measure additivity, and business event-date mappings must follow the authoritative source model and business rules.
+The document describes the real LEGACY_ANALYTICS relational platform and separates it from the proposed OLAP layer. The XML, PL/SQL, cube, and analytical-query fragments in the OLAP sections are design artefacts; they do not assert that an Analytic Workspace or cube was created. The relational system's historical deployment on an office server is distinct from the implementation status of these OLAP artefacts. Relationship cardinalities, measure additivity, and business event-date mappings must follow the authoritative source model and business rules.
 
 
 ## Source-specific validation caveat for relational and OLAP design artefacts
 
-An earlier version of the design notes explicitly classified the relational DDL fragments as illustrative design artefacts that had not been executed or validated against a live database instance. The current documentation preserves the real historical Global11 relational platform as a separate project fact, but it does not use that fact to claim that every illustrative DDL, XML, PL/SQL or analytical SQL fragment was executed.
+An earlier version of the design notes explicitly classified the relational DDL fragments as illustrative design artefacts that had not been executed or validated against a live database instance. The current documentation preserves the real historical LEGACY_ANALYTICS relational platform as a separate project fact, but it does not use that fact to claim that every illustrative DDL, XML, PL/SQL or analytical SQL fragment was executed.
 
 The role-playing time-key example initializes both SHIP_MONTH_ID and DELIVERY_MONTH_ID from MONTH_ID. These columns therefore contain identical baseline values in the documented example; they do not reconstruct independently sourced shipment and delivery event dates. Production interpretation requires the corresponding business event dates and authoritative rules.
 
 The model diagram presents logical relationships. Foreign-key constraints, physical cardinalities, measure additivity and business event-date mappings require validation against the original database schema, source DDL, database metadata and business rules. No live execution or validation of the conceptual OLAP artefacts is claimed here.
 
-For the DMRS metadata evidence and extraction procedure, see the [DMRS Global11 analysis](dmrs-global11-analysis.md), [metadata catalogue](dmrs-metadata-catalog.md) and [read-only extraction script](../sql/01_extract_global11_core.sql).
+For the Model Repository metadata evidence and extraction procedure, see the [Model Repository LEGACY_ANALYTICS analysis](Model Repository-LEGACY_ANALYTICS-analysis.md), [metadata catalogue](Model Repository-metadata-catalog.md) and [read-only extraction script](../sql/01_extract_LEGACY_ANALYTICS_core.sql).
 
 
 ## Source inventory discrepancies and version boundaries
 
-The archived Global11 summary describes a four-dimension cube and lists Time, Customers, Shipto_Country and Product_VB. The detailed DMRS export diagram also names Product_d as a separate dimension. The exact dimensional count and the status/relationship of Product_d must therefore be verified against the original DMRS model; this documentation does not silently resolve the discrepancy.
+The archived LEGACY_ANALYTICS summary describes a four-dimension cube and lists Time, Customers, Shipto_Country and Product_VB. The detailed Model Repository export diagram also names Product_d as a separate dimension. The exact dimensional count and the status/relationship of Product_d must therefore be verified against the original Model Repository model; this documentation does not silently resolve the discrepancy.
 
 The archived source README names Oracle 12c+ Native Analytic Workspace as the target engine, while other project materials refer to Oracle AW 11gR2 and JDBC connection Global_11r21. These are conflicting historical version statements. Preserve both as source evidence; do not present either as a verified current runtime version without the original environment or deployment record.

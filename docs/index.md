@@ -1,27 +1,27 @@
-# Oracle Global11 — Data Model & OLAP Architecture
+# Oracle LEGACY_ANALYTICS — Data Model & OLAP Architecture
 
-Документация реальной платформы Oracle Global11 и связанного размерного дизайна Data Modeler. `Global11_demo` — исходное имя дизайна Data Modeler, а не статус проекта.
+Документация реальной платформы Oracle LEGACY_ANALYTICS и связанного размерного дизайна Data Modeler. `AnalyticsDemo` — исходное имя дизайна Data Modeler, а не статус проекта.
 
 ## Документация
 
-- [Подготовка среды и изменения схемы](GLOBAL11-DEMO-SETUP.md)
-- [Проектирование в Oracle SQL Developer Data Modeler — EN](GLOBAL11-DATA-MODELER-DESIGN.md)
-- [Проектирование в Oracle SQL Developer Data Modeler — RU](GLOBAL11-DATA-MODELER-DESIGN.ru.md)
-- [Документация OLAP](GLOBAL11-OLAP-DOCUMENTATION.md)
-- [Финальная спецификация Global11_demo / Cube_1111](model/CUBE-1111-FINAL-SPECIFICATION.md) — **Documentation Complete; Technical Validation Pending**.
-- [Финальная OLAP-схема Cube_1111](model/olap-diagram.mmd)
-- [Реляционная модель GLOBAL](model/GLOBAL11-RELATIONAL-MODEL.md)
+- [Подготовка среды и изменения схемы](LEGACY_ANALYTICS-DEMO-SETUP.md)
+- [Проектирование в Oracle SQL Developer Data Modeler — EN](LEGACY_ANALYTICS-DATA-MODELER-DESIGN.md)
+- [Проектирование в Oracle SQL Developer Data Modeler — RU](LEGACY_ANALYTICS-DATA-MODELER-DESIGN.ru.md)
+- [Документация OLAP](LEGACY_ANALYTICS-OLAP-DOCUMENTATION.md)
+- [Финальная спецификация AnalyticsDemo / AnalyticsCube_A](model/CUBE-1111-FINAL-SPECIFICATION.md) — **Documentation Complete; Technical Validation Pending**.
+- [Финальная OLAP-схема AnalyticsCube_A](model/olap-diagram.mmd)
+- [Реляционная модель GLOBAL](model/LEGACY_ANALYTICS-RELATIONAL-MODEL.md)
 - [Географическое измерение GEO_ROLLUP](model/geographical-dimension.md) — **Draft**, ключи и иерархия требуют проверки в Oracle Data Modeler.
 - [Заметки по восстановлению модели](model/model-recovery-notes.md)
-- [Источники и архив Oracle](sources/ORACLE-GLOBAL11-SOURCES.md)
-- [DMRS Global11 — анализ метаданных](dmrs-global11-analysis.md)
-- [Каталог DMRS metadata tables и hierarchy UUID](dmrs-metadata-catalog.md)
-- [Подробная DMRS-диаграмма иерархий](model/olap-diagram-dmrs-source.mmd)
-- [Домены и логические типы DMRS](data-dictionary/dmrs-domains-logical-types.md)
-- [Диаграмма доменов и логических типов DMRS](model/dmrs-domains-logical-types.mmd)
+- [Источники и архив Oracle](sources/ORACLE-LEGACY_ANALYTICS-SOURCES.md)
+- [Model Repository LEGACY_ANALYTICS — анализ метаданных](Model Repository-LEGACY_ANALYTICS-analysis.md)
+- [Каталог Model Repository metadata tables и hierarchy UUID](Model Repository-metadata-catalog.md)
+- [Подробная Model Repository-диаграмма иерархий](model/olap-diagram-Model Repository-source.mmd)
+- [Домены и логические типы Model Repository](data-dictionary/Model Repository-domains-logical-types.md)
+- [Диаграмма доменов и логических типов Model Repository](model/Model Repository-domains-logical-types.mmd)
 - [Черновые материалы claim-domain](claim-domain-draft/index.html) — отдельная доказательная линия; REST/SOAP-контракты не подтверждают развёрнутые endpoint-ы.
-- [Исходные PDF Global11](https://github.com/ekatmoz88-alt/technical-docs-library/tree/main/02_ORACLE) — оригинальные документы и схемы.
+- [Исходные PDF LEGACY_ANALYTICS](https://github.com/ekatmoz88-alt/technical-docs-library/tree/main/02_ORACLE) — оригинальные документы и схемы.
 
 ## Границы проекта
 
-Этот сайт посвящён только Oracle Global 11g / GLOBAL11_demo. UMMS, Deshifrator, WPF и SQLite документируются в объединённом проектном хабе ППО «Территория» / «Дешифратор» / UMMS и не являются компонентами Global11. UMMS сохраняет собственную границу системы; WPF и SQLite относятся к компонентам Deshifrator.
+Этот сайт посвящён только Oracle Global 11g / AnalyticsDemo. External Case Service, Deshifrator, WPF и SQLite документируются в объединённом проектном хабе Reference Platform / «Document Workstation» / External Case Service и не являются компонентами LEGACY_ANALYTICS. External Case Service сохраняет собственную границу системы; WPF и SQLite относятся к компонентам Deshifrator.
